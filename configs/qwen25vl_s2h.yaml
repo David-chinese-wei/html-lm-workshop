@@ -15,7 +15,7 @@ lora_dropout: 0.05
 lora_target: all
 
 ### dataset
-dataset: html_s2h_pairs    # 496 条真实配对（文件路径版，LLaMA-Factory 兼容）
+dataset: ella_s2h_identity_7b,ella_self_awareness    # 带 Ella-v1 身份注入 + 496 条配对
 template: qwen2_vl
 cutoff_len: 4096
 max_samples: -1            # 全量 496 条
@@ -39,11 +39,13 @@ num_train_epochs: 3.0
 lr_scheduler_type: cosine
 warmup_ratio: 0.1
 weight_decay: 0.0
-bf16: true
-fp16: false
+# T4 是 Turing 架构，不支持 bf16，必须改用 fp16
+bf16: false
+fp16: true
 gradient_checkpointing: true
 optim: adamw_torch
 max_grad_norm: 1.0
+image_max_pixels: 200704    # 448*448，控制截图分辨率防 OOM
 
 ### quantization (QLoRA，让 7B 塞进 T4)
 quantization_bit: 4

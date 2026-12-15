@@ -1,0 +1,50 @@
+### Ella-v1 单机训练配置（Qwen3-VL-4B + LoRA + 身份注入）
+### 目标模型: Ella-v1 / 点星科技 / 开发者 small-star-wei
+### 用法: llamafactory-cli train configs/ella_v1_4b_s2h.yaml
+
+### model — Colab 走在线名；本地把下面改成已下载路径
+model_name_or_path: Qwen/Qwen3-VL-4B-Instruct
+# 本地路径: /workspace/models/models/Qwen--Qwen3-VL-4B-Instruct/snapshots/master
+image_max_pixels: 200704        # 448*448，防 OOM
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 32
+lora_alpha: 64
+lora_dropout: 0.05
+lora_target: all
+
+### dataset — 身份数据 + 全量配对（都带身份 system）
+dataset: ella_s2h_identity,ella_self_awareness
+template: qwen3_vl_nothink
+cutoff_len: 2048
+max_samples: -1
+preprocessing_num_workers: 4
+dataloader_num_workers: 2
+
+### output
+output_dir: saves/ella_v1_4b/lora/sft
+logging_steps: 5
+save_steps: 200
+save_total_limit: 3
+plot_loss: true
+overwrite_output_dir: true
+report_to: none
+
+### train — T4 用 fp16，不用 bf16
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 5.0e-5
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+weight_decay: 0.0
+bf16: false
+fp16: true
+gradient_checkpointing: true
+optim: adamw_torch
+max_grad_norm: 1.0
+seed: 42

@@ -1,0 +1,15 @@
+### 把合并后的 Ella-v1 adapter 导出成完整模型
+### 用法: llamafactory-cli export merge_export.yaml
+### 注意: 导出时不要指定 quantization_bit（量化模型无法合并）
+
+### model
+model_name_or_path: /workspace/models/models/Qwen--Qwen3-VL-4B-Instruct/snapshots/master
+adapter_name_or_path: saves/ella_v1_merged_adapter
+template: qwen3_vl_nothink
+trust_remote_code: true
+
+### export
+export_dir: /workspace/models/Ella-v1
+export_size: 4
+export_device: cpu
+export_legacy_format: false

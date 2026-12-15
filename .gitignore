@@ -31,3 +31,9 @@ examples/*.png
 
 # 配对数据(大文件,本地保留/打包,不入库)
 data/pairs/
+
+# Ella-v1 身份数据(大文件,本地打包/Drive复用,不入库)
+data/ella_s2h_identity.json
+data/ella_s2h_identity_7b.json
+data/shards/
+data/clone_missing_result.json

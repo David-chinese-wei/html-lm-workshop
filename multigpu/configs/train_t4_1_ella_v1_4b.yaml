@@ -1,0 +1,41 @@
+### Ella-v1 / ella_v1_4b — T4 #1 分片训练配置
+### model
+model_name_or_path: /workspace/models/models/Qwen--Qwen3-VL-4B-Instruct/snapshots/master
+image_max_pixels: 200704        # 控制截图分辨率,防显存溢出(448*448)
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 32
+lora_target: all
+
+### dataset
+dataset: ella_shard_1,ella_self_awareness
+template: qwen3_vl_nothink
+cutoff_len: 2048
+overwrite_cache: true
+preprocessing_num_workers: 4
+
+### output
+output_dir: saves/t4_1/ella_v1_4b/lora/sft
+logging_steps: 5
+save_steps: 200
+plot_loss: true
+overwrite_output_dir: true
+save_only_model: true
+report_to: none
+
+### train — T4 不支持 bf16, 用 fp16
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 5.0e-5
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+num_train_epochs: 3.0
+fp16: true
+bf16: false
+gradient_checkpointing: true
+ddp_timeout: 180000000
+seed: 43
