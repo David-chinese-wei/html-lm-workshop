@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script id="rb-boot-script">
+      (() => {
+        const root = document.documentElement;
+        let theme = 'dark';
+        try {
+          if (localStorage.getItem('react-bits-theme') === 'light') theme = 'light';
+        } catch {}
+        root.setAttribute('data-theme', theme);
+        root.setAttribute('data-rb-boot', '');
+        if (window.location?.pathname === '/') root.setAttribute('data-rb-home', '');
+
+        const finish = () => {
+          clearTimeout(deadline);
+          root.removeAttribute('data-rb-boot');
+          root.removeAttribute('data-rb-home');
+          window.removeEventListener('pageshow', onPageShow);
+          delete window.__RB_FINISH_BOOT__;
+        };
+        const onPageShow = event => {
+          if (event.persisted) finish();
+        };
+        const deadline = setTimeout(finish, 10000);
+        window.__RB_FINISH_BOOT__ = finish;
+        window.addEventListener('pageshow', onPageShow);
+      })();
+    </script>
+    <style id="rb-boot-style">
+      :root {
+        --rb-boot-bg: #0b0b0c;
+        background: var(--rb-boot-bg);
+      }
+      :root[data-theme='light'] {
+        --rb-boot-bg: #fff;
+      }
+      html[data-rb-boot] #root > .rb-static,
+      html[data-rb-boot]:not([data-rb-home]) #root > .rb-intro {
+        display: none;
+      }
+    </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1GF5NXTV27"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-1GF5NXTV27', {
+        // Keeps the session intact when users cross over to the Pro app.
+        linker: { domains: ['reactbits.dev', 'pro.reactbits.dev'] }
+      });
+    </script>
+    <script src="/center-stage.js" async fetchpriority="low"></script>
+
+    <!-- Basic Meta Tags -->
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="author" content="David Haz" />
+    <meta
+      name="description"
+      content="Free, open source React components for animated text, backgrounds, interactive cards and micro interactions. Explore live demos and copy the source."
+    />
+
+    <!-- Font -->
+    <link
+      rel="preload"
+      href="/src/assets/fonts/geist-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=Gochi+Hand&amp;family=Press+Start+2P&amp;family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&amp;display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=Gochi+Hand&amp;family=Press+Start+2P&amp;family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&amp;display=swap"
+      />
+    </noscript>
+
+    <!-- Icons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16" />
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="React Bits" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="React Bits changelog"
+      href="https://reactbits.dev/rss.xml"
+    />
+
+    <!-- Open Graph (OG) - Facebook, LinkedIn, etc. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="React Bits — Free Animated React Components" />
+    <meta
+      property="og:description"
+      content="Free, open source React components for animated text, backgrounds, interactive cards and micro interactions. Explore live demos and copy the source."
+    />
+    <meta property="og:image" content="https://reactbits.dev/og.jpg" />
+    <meta property="og:image:alt" content="React Bits: free animated React components for creative websites." />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://reactbits.dev" />
+    <meta property="og:site_name" content="React Bits" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card - Twitter Sharing -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@davidhaz" />
+    <meta name="twitter:creator" content="@davidhaz" />
+    <meta name="twitter:title" content="React Bits — Free Animated React Components" />
+    <meta
+      name="twitter:description"
+      content="Free, open source React components for animated text, backgrounds, interactive cards and micro interactions. Explore live demos and copy the source."
+    />
+    <meta name="twitter:image" content="https://reactbits.dev/og.jpg" />
+    <meta name="twitter:image:alt" content="React Bits: free animated React components for creative websites." />
+
+    <!-- Robots Meta Tag (canonical is set per-route by usePageSEO) -->
+    <meta name="robots" content="index, follow" />
+
+    <!-- Structured Data (JSON-LD for SEO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "React Bits",
+        "url": "https://reactbits.dev",
+        "description": "Free, open source React components for animated text, backgrounds, interactive cards and micro interactions. Explore live demos and copy the source.",
+        "image": "https://reactbits.dev/og.jpg",
+        "sameAs": ["https://github.com/DavidHDev/react-bits", "https://x.com/davidhaz"],
+        "author": {
+          "@type": "Person",
+          "name": "David Haz",
+          "url": "https://davidhaz.com"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "David Haz",
+          "url": "https://davidhaz.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://reactbits.dev/apple-touch-icon.png"
+          }
+        }
+      }
+    </script>
+    <title>React Bits — Free Animated React Components</title>
+  </head>
+
+  <body>
+    <!--rb-app-start-->
+    <div id="root"></div>
+    <!--rb-app-end-->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

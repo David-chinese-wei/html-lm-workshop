@@ -49,17 +49,31 @@ def is_standalone_html(path: Path):
     return True
 
 
-def collect_html(repos_dir: Path, only_repos=None):
+# 非 UI 设计用途的仓库（测试套件/规范文档/工具链）——HTML 多但无视觉设计价值
+EXCLUDE_REPOS = {
+    "web-platform-tests__wpt", "validator__validator", "w3c__csswg-drafts",
+    "webpack__webpack", "microsoft__playwright", "swc-project__swc",
+    "json-schema-org__json-schema-spec", "google__fonts", "whatwg__html",
+    "mozilla__gecko", "chromium__chromium", "servo__servo", "apache__echarts",
+    "openai__openai-cookbook", "grafana__grafana", "metabase__metabase",
+    "opf__openproject", "google__material-design-icons",
+}
+
+
+def collect_html(repos_dir: Path, only_repos=None, exclude_repos=None):
     candidates = []
+    exclude = set(exclude_repos or []) | EXCLUDE_REPOS
     for d in repos_dir.iterdir():
         if not d.is_dir():
             continue
         if only_repos and d.name not in only_repos:
             continue
+        if d.name in exclude:
+            continue
         for f in d.rglob("*.html"):
             if ".git" in f.parts or "node_modules" in f.parts:
                 continue
-            skip_dirs = {"dist", "build", ".next", "coverage", "vendor"}
+            skip_dirs = {"dist", "build", ".next", "coverage", "vendor", "test", "tests", "fixtures"}
             if any(p in skip_dirs for p in f.parts):
                 continue
             if is_standalone_html(f):
