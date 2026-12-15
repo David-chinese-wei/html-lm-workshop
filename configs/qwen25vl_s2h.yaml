@@ -15,10 +15,10 @@ lora_dropout: 0.05
 lora_target: all
 
 ### dataset
-dataset: html_s2h          # 起步用 ScreenBench；正式训练改 html_s2h_mcd
+dataset: html_s2h_pairs    # 496 条真实配对（文件路径版，LLaMA-Factory 兼容）
 template: qwen2_vl
 cutoff_len: 4096
-max_samples: 1000          # 调试值；正式训练设 100000 或更大
+max_samples: -1            # 全量 496 条
 preprocessing_num_workers: 4
 dataloader_num_workers: 2
 

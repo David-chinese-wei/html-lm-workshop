@@ -39,5 +39,19 @@
       "user_tag": "human",
       "assistant_tag": "gpt"
     }
+  },
+  "html_s2h_pairs": {
+    "file_name": "pairs/sharegpt_s2h_paths.json",
+    "formatting": "sharegpt",
+    "columns": {
+      "messages": "conversations",
+      "images": "images"
+    },
+    "tags": {
+      "role_tag": "from",
+      "content_tag": "value",
+      "user_tag": "human",
+      "assistant_tag": "gpt"
+    }
   }
 }

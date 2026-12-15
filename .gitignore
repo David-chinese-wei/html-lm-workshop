@@ -28,3 +28,6 @@ checkpoint-*/
 # 示例图片（可选保留一张小的）
 examples/*.png
 !examples/sample.png
+
+# 配对数据(大文件,本地保留/打包,不入库)
+data/pairs/
