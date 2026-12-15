@@ -53,14 +53,26 @@ def main():
     )
 
     print(f"[4/4] 保存合并 adapter -> {args.output_adapter}", flush=True)
+    import shutil, tempfile
+    # peft 0.18 在多 adapter 场景下，save_pretrained 会把每个 adapter 存成子目录。
+    # 先存到临时目录，再把 ella_merged 子目录的内容提取为最终 adapter（平铺）。
+    tmp = tempfile.mkdtemp(prefix="ella_merge_")
+    model.save_pretrained(tmp, safe_serialization=True)
+    merged_sub = os.path.join(tmp, "ella_merged")
+    if not os.path.isdir(merged_sub):
+        # 兼容某些版本：只有一个 adapter 时直接平铺
+        merged_sub = tmp
     os.makedirs(args.output_adapter, exist_ok=True)
-    # 用官方 save_pretrained 只保存合并后的 adapter（干净、可靠）
-    model.save_pretrained(args.output_adapter, selected_adapters=["ella_merged"], safe_serialization=True)
-    # save_pretrained 会把配置写成 adapter_config.json；为确保导出时用 default 名，
-    # 将合并 adapter 重命名为默认 adapter
-    cfg_p = os.path.join(args.output_adapter, "adapter_config.json")
-    if os.path.exists(cfg_p):
-        print(f"  已保存 adapter_config.json", flush=True)
+    for f in os.listdir(merged_sub):
+        src = os.path.join(merged_sub, f)
+        if os.path.isfile(src):
+            shutil.copy2(src, os.path.join(args.output_adapter, f))
+    shutil.rmtree(tmp, ignore_errors=True)
+    # 校验产出
+    import json
+    cfg = json.load(open(os.path.join(args.output_adapter, "adapter_config.json")))
+    print(f"  合并后 lora_rank(r) = {cfg.get('r')} (= 各分片 rank × {n} 的 cat 结果)", flush=True)
+    assert os.path.isfile(os.path.join(args.output_adapter, "adapter_model.safetensors")), "缺少 adapter 权重!"
     print(f"完成! 合并 adapter 已保存到 {args.output_adapter}", flush=True)
     print("下一步: llamafactory-cli export merge_export.yaml 导出完整 Ella-v1 模型", flush=True)
 
