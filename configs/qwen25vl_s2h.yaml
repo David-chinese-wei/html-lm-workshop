@@ -1,0 +1,54 @@
+### 截图 → HTML 训练配置（Qwen2.5-VL-7B + QLoRA）
+### 用法: llamafactory-cli train configs/qwen25vl_s2h.yaml
+
+### model
+model_name_or_path: Qwen/Qwen2.5-VL-7B-Instruct
+# image_tower: Qwen/Qwen2.5-VL-7B-Instruct  # 一般自动识别，无需手动指定
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 64
+lora_alpha: 128
+lora_dropout: 0.05
+lora_target: all
+
+### dataset
+dataset: html_s2h          # 起步用 ScreenBench；正式训练改 html_s2h_mcd
+template: qwen2_vl
+cutoff_len: 4096
+max_samples: 1000          # 调试值；正式训练设 100000 或更大
+preprocessing_num_workers: 4
+dataloader_num_workers: 2
+
+### output
+output_dir: saves/qwen25vl_s2h
+logging_steps: 10
+save_steps: 500
+save_total_limit: 3
+plot_loss: true
+overwrite_output_dir: true
+report_to: none            # 可选: tensorboard / swanlab
+
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-4
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+weight_decay: 0.0
+bf16: true
+fp16: false
+gradient_checkpointing: true
+optim: adamw_torch
+max_grad_norm: 1.0
+
+### quantization (QLoRA，让 7B 塞进 T4)
+quantization_bit: 4
+quantization_method: bitsandbytes
+
+### validation (可选，先注释掉)
+# eval_strategy: steps
+# eval_steps: 500

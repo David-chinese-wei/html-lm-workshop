@@ -1,0 +1,54 @@
+### 文字 → HTML 训练配置（Qwen2.5-VL-7B + QLoRA）
+### 用法: llamafactory-cli train configs/qwen25vl_t2h.yaml
+### 说明: 纯文本任务，也可用 Qwen2.5-Coder-7B（见 docs/00 备选说明）
+
+### model
+model_name_or_path: Qwen/Qwen2.5-VL-7B-Instruct
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 64
+lora_alpha: 128
+lora_dropout: 0.05
+lora_target: all
+
+### dataset
+dataset: html_t2h          # 自建文字指令数据
+template: qwen2_vl
+cutoff_len: 4096
+max_samples: 10000
+preprocessing_num_workers: 4
+dataloader_num_workers: 2
+
+### output
+output_dir: saves/qwen25vl_t2h
+logging_steps: 10
+save_steps: 500
+save_total_limit: 3
+plot_loss: true
+overwrite_output_dir: true
+report_to: none
+
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-4
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+weight_decay: 0.0
+bf16: true
+fp16: false
+gradient_checkpointing: true
+optim: adamw_torch
+max_grad_norm: 1.0
+
+### quantization
+quantization_bit: 4
+quantization_method: bitsandbytes
+
+### 若改用纯代码模型（可选）:
+# model_name_or_path: Qwen/Qwen2.5-Coder-7B-Instruct
+# template: qwen

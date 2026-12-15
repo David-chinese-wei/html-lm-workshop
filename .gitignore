@@ -1,0 +1,30 @@
+# 数据与模型（大文件，不入库）
+data/raw/
+data/cache/
+data/processed/
+saves/
+models/
+output/
+LLaMA-Factory/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# 训练产物
+*.safetensors
+*.bin
+checkpoint-*/
+
+# 系统
+.DS_Store
+*.log
+.ipynb_checkpoints/
+
+# 示例图片（可选保留一张小的）
+examples/*.png
+!examples/sample.png
