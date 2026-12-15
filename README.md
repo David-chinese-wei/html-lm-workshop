@@ -3,6 +3,9 @@
 > 一个面向 **HTML 领域** 的模型训练工程：同时支持 **① 截图/设计图 → HTML** 与 **② 文字描述 → HTML** 两个任务。
 > 基于成熟开源框架 [LLaMA-Factory](https://github.com/hiyouga/LLaMA-Factory)，用 Qwen2.5-VL + QLoRA，在 Colab T4（免费）上即可跑通。
 
+> 🔗 **本仓库地址**：https://github.com/David-chinese-wei/html-lm-workshop
+> 📊 **优质开源仓库核验成果**：[核验报告](docs/07_仓库核验报告.md) · [采集白名单](data/collection_whitelist.csv)（282 个宽松许可证仓库） · [全量核验结果](data/verified_repos.csv)（412 个仓库，399 可达）
+
 ---
 
 ## 这个仓库解决什么问题
